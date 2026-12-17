@@ -11,26 +11,62 @@ src/main/java/FrenchGuide/
 ├── Application.java
 ├── config/
 │   ├── DatabaseConfig.java
+│   ├── MongoCollectionInitializer.java
 │   └── SecurityConfig.java
+├── controller/
+│   ├── VocabularyController.java
+│   └── VocabularyExceptionHandler.java
+├── service/
+│   └── VocabularyService.java
+├── exception/
+│   ├── InvalidVocabularyException.java
+│   └── VocabularyNotFoundException.java
 ├── entity/
 │   ├── postgres/
 │   │   ├── User.java
 │   │   └── SrsProgress.java
 │   └── mongo/
-│       ├── Vocabulary.java
-│       └── Grammar.java
+│       ├── Conjugation.java
+│       ├── Grammar.java
+│       ├── ReviewLog.java
+│       ├── Topic.java
+│       ├── UserVocabulary.java
+│       └── Vocabulary.java
 └── repository/
     ├── postgres/
     │   ├── UserRepository.java
     │   └── SrsProgressRepository.java
     └── mongo/
-        ├── VocabularyRepository.java
-        └── GrammarRepository.java
+        ├── ConjugationRepository.java
+        ├── GrammarRepository.java
+        ├── ReviewLogRepository.java
+        ├── TopicRepository.java
+        ├── UserVocabularyRepository.java
+        └── VocabularyRepository.java
 ```
 
 `DatabaseConfig` quét JPA entity tại `FrenchGuide.entity.postgres`, JPA repository tại
 `FrenchGuide.repository.postgres` và MongoDB repository tại `FrenchGuide.repository.mongo`.
-Các entity mẫu hiện chỉ khai báo ID; bổ sung trường nghiệp vụ khi thiết kế model.
+`Vocabulary` khai báo đầy đủ document từ vựng, gồm nghĩa, ví dụ, phát âm, chia động từ
+và mẫu ngữ pháp. Các model còn lại hiện chỉ khai báo ID.
+
+API CRUD có tại `/api/vocabularies`, yêu cầu Bearer JWT.
+Xem [hướng dẫn API và payload mẫu](docs/vocabularies-api.md).
+Sinh JSON từ Google Gemini bằng `ok.java`: [hướng dẫn cấu hình và chạy](docs/google-vocabulary-generator.md).
+
+`MongoCollectionInitializer` tạo sáu collection khi ứng dụng khởi động:
+
+| Collection | Model | Nội dung dự kiến |
+| --- | --- | --- |
+| `vocabularies` | `Vocabulary` | Từ, nghĩa, ví dụ, ngữ pháp |
+| `conjugations` | `Conjugation` | Bảng chia động từ |
+| `grammar_rules` | `Grammar` | Quy tắc ngữ pháp |
+| `topics` | `Topic` | Danh mục chủ đề |
+| `user_vocabulary` | `UserVocabulary` | Tiến độ học từng từ |
+| `review_logs` | `ReviewLog` | Lịch sử ôn tập SRS |
+
+Bước khởi tạo có thể chạy lại và không thay đổi document đã có. Các collection cũ
+`vocabulary`/`grammar`, nếu tồn tại, được giữ nguyên; dữ liệu chưa được chuyển tự động.
 
 ## Cấu hình và chạy
 
@@ -44,8 +80,11 @@ Thông tin kết nối và khóa JWT cho môi trường local nằm trong
 ```
 
 Test tích hợp yêu cầu cả PostgreSQL và MongoDB truy cập được. Test kiểm tra `SELECT 1`,
-MongoDB `ping` và phân nhóm repository; không tự tạo/cập nhật bảng hoặc ghi dữ liệu.
+MongoDB `ping`, phân nhóm repository và sự tồn tại của sáu collection. Test có thể tạo
+collection còn thiếu; không tự tạo/cập nhật bảng PostgreSQL hoặc ghi document mẫu.
 Test bảo mật dùng khóa riêng dành cho test và không cần kết nối database.
+Test CRUD dùng database MongoDB tạm có tên ngẫu nhiên, tạo dữ liệu để kiểm tra
+toàn bộ luồng API và xóa database tạm sau khi chạy; không sửa dữ liệu trong database chính.
 
 ## CORS và JWT
 

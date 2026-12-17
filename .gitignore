@@ -36,3 +36,6 @@ build/
 application-local.yml
 .env
 .env.local
+
+### Generated vocabulary batch state ###
+/data/vocabulary-batch/
