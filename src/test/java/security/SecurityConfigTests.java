@@ -125,6 +125,17 @@ class SecurityConfigTests {
 	}
 
 	@Test
+	void onlyAdminCanWriteVocabularies() throws Exception {
+		String user = "Bearer " + token(validClaims().claim("roles", List.of("USER")));
+		String admin = "Bearer " + token(validClaims().claim("roles", List.of("ADMIN")));
+		mockMvc.perform(get("/api/vocabularies").header(HttpHeaders.AUTHORIZATION, user)).andExpect(status().isOk());
+		mockMvc.perform(post("/api/vocabularies").header(HttpHeaders.AUTHORIZATION, user)).andExpect(status().isForbidden());
+		mockMvc.perform(post("/api/vocabularies").header(HttpHeaders.AUTHORIZATION, admin)).andExpect(status().isOk());
+		mockMvc.perform(get("/api/vocabularies").header(HttpHeaders.AUTHORIZATION, "Bearer " + token(validClaims())))
+				.andExpect(status().isForbidden());
+	}
+
+	@Test
 	void configuredOriginCanSendPreflightWithoutToken() throws Exception {
 		mockMvc.perform(options("/api/test/protected")
 				.header(HttpHeaders.ORIGIN, "http://localhost:5173")
@@ -173,6 +184,16 @@ class SecurityConfigTests {
 
 		@GetMapping("/api/test/protected")
 		String protectedEndpoint() {
+			return "ok";
+		}
+
+		@GetMapping("/api/vocabularies")
+		String listVocabularies() {
+			return "ok";
+		}
+
+		@PostMapping("/api/vocabularies")
+		String createVocabulary() {
 			return "ok";
 		}
 

@@ -1,0 +1,63 @@
+{
+  "_id": "fr_aller_verb_01",
+  "language": "fr",
+  "word": "aller",
+  "normalized_word": "aller",
+  "part_of_speech": "VERB",
+  "genre": "masculin",
+  "ipa": "/a.le/",
+  "pronunciations": [{"locale": "fr-FR", "audio_url": null}],
+  "cefr_level": "A1",
+  "frequency_rank": null,
+  "topics": ["movement", "daily_life"],
+  "meanings": [
+    {
+      "sense_id": "aller_01",
+      "meaning_vi": "đi, di chuyển",
+      "meaning_en": "to go",
+      "definition_fr": "Se déplacer vers un lieu.",
+      "cefr_level": "A1",
+      "examples": [
+        {
+          "fr": "Je vais au travail tous les matins.",
+          "vi": "Tôi đi làm mỗi buổi sáng.",
+          "en": "I go to work every morning.",
+          "audio_url": null
+        }
+      ],
+      "synonyms": ["se déplacer"],
+      "antonyms": []
+    }
+  ],
+  "verb_details": {
+    "group": 3,
+    "auxiliary": "être",
+    "is_irregular": true,
+    "is_pronominal": false,
+    "past_participle": "allé",
+    "present_participle": "allant",
+    "conjugations": {
+      "indicatif": {
+        "present": {"je": "vais", "tu": "vas", "il": "va", "nous": "allons", "vous": "allez", "ils": "vont"},
+        "imparfait": {"je": "allais", "tu": "allais", "il": "allait", "nous": "allions", "vous": "alliez", "ils": "allaient"},
+        "futur_simple": {"je": "irai", "tu": "iras", "il": "ira", "nous": "irons", "vous": "irez", "ils": "iront"}
+      },
+      "conditionnel": {
+        "present": {"je": "irais", "tu": "irais", "il": "irait", "nous": "irions", "vous": "iriez", "ils": "iraient"}
+      },
+      "subjonctif": {
+        "present": {"je": "aille", "tu": "ailles", "il": "aille", "nous": "allions", "vous": "alliez", "ils": "aillent"}
+      }
+    }
+  },
+  "grammar_patterns": [
+    {"pattern": "aller à + lieu", "meaning_vi": "Đi đến một địa điểm", "example": "Je vais à Paris."},
+    {"pattern": "aller + infinitif", "meaning_vi": "Diễn đạt tương lai gần", "example": "Je vais étudier."}
+  ],
+  "related_words": [],
+  "tags": ["irregular_verb", "essential"],
+  "is_active": true,
+  "created_at": null,
+  "updated_at": null,
+  "schema_version": 1
+}

@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Document(collection = "grammar")
+@Document(collection = "grammar_rules")
 @Getter
 @Setter
 @NoArgsConstructor
