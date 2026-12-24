@@ -1,0 +1,132 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["_id", "language", "word", "normalized_word", "part_of_speech", "genre", "ipa", "pronunciations", "cefr_level", "frequency_rank", "topics", "meanings", "verb_details", "grammar_patterns", "related_words", "tags", "is_active", "created_at", "updated_at", "schema_version"],
+  "properties": {
+    "_id": {"type": "string", "description": "Stable ASCII ID: fr_<normalized_word>_<part_of_speech_lowercase>_01; letters, digits, dots, underscores and hyphens only; max 128 characters."},
+    "language": {"type": "string", "enum": ["fr"]},
+    "word": {"type": "string"},
+    "normalized_word": {"type": "string"},
+    "part_of_speech": {"type": "string", "enum": ["NOUN", "VERB", "ADJECTIVE", "ADVERB", "PRONOUN", "PREPOSITION", "CONJUNCTION", "DETERMINER", "INTERJECTION", "PHRASE"]},
+    "genre": {"type": ["string", "null"], "enum": ["masculin", "féminin", null], "description": "Grammatical gender; required for NOUN, null for every other part of speech."},
+    "ipa": {"type": ["string", "null"]},
+    "pronunciations": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["locale", "audio_url"],
+        "properties": {"locale": {"type": "string"}, "audio_url": {"type": ["string", "null"]}}
+      }
+    },
+    "cefr_level": {"$ref": "#/$defs/cefr"},
+    "frequency_rank": {"type": ["integer", "null"], "minimum": 1},
+    "topics": {"$ref": "#/$defs/strings"},
+    "meanings": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["sense_id", "meaning_vi", "meaning_en", "definition_fr", "cefr_level", "examples", "synonyms", "antonyms"],
+        "properties": {
+          "sense_id": {"type": "string"},
+          "meaning_vi": {"type": "string"},
+          "meaning_en": {"type": ["string", "null"]},
+          "definition_fr": {"type": ["string", "null"]},
+          "cefr_level": {"$ref": "#/$defs/cefr"},
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["fr", "vi", "en", "audio_url"],
+              "properties": {
+                "fr": {"type": "string"}, "vi": {"type": ["string", "null"]},
+                "en": {"type": ["string", "null"]}, "audio_url": {"type": ["string", "null"]}
+              }
+            }
+          },
+          "synonyms": {"$ref": "#/$defs/strings"},
+          "antonyms": {"$ref": "#/$defs/strings"}
+        }
+      }
+    },
+    "verb_details": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["group", "auxiliary", "is_irregular", "is_pronominal", "past_participle", "present_participle", "conjugations"],
+      "properties": {
+        "group": {"type": "integer", "minimum": 1, "maximum": 3},
+        "auxiliary": {"type": ["string", "null"]},
+        "is_irregular": {"type": "boolean"},
+        "is_pronominal": {"type": "boolean"},
+        "past_participle": {"type": ["string", "null"]},
+        "present_participle": {"type": ["string", "null"]},
+        "conjugations": {
+          "type": "object", "additionalProperties": false,
+          "required": ["indicatif", "conditionnel", "subjonctif"],
+          "properties": {
+            "indicatif": {
+              "type": "object", "additionalProperties": false,
+              "required": ["present", "passe_compose", "imparfait", "plus_que_parfait", "passe_simple", "passe_anterieur", "futur_simple", "futur_anterieur"],
+              "properties": {
+                "present": {"$ref": "#/$defs/pronouns"},
+                "passe_compose": {"$ref": "#/$defs/pronouns"},
+                "imparfait": {"$ref": "#/$defs/pronouns"},
+                "plus_que_parfait": {"$ref": "#/$defs/pronouns"},
+                "passe_simple": {"$ref": "#/$defs/pronouns"},
+                "passe_anterieur": {"$ref": "#/$defs/pronouns"},
+                "futur_simple": {"$ref": "#/$defs/pronouns"},
+                "futur_anterieur": {"$ref": "#/$defs/pronouns"}
+              }
+            },
+            "subjonctif": {
+              "type": "object", "additionalProperties": false,
+              "required": ["present", "passe", "imparfait", "plus_que_parfait"],
+              "properties": {
+                "present": {"$ref": "#/$defs/pronouns"},
+                "passe": {"$ref": "#/$defs/pronouns"},
+                "imparfait": {"$ref": "#/$defs/pronouns"},
+                "plus_que_parfait": {"$ref": "#/$defs/pronouns"}
+              }
+            },
+            "conditionnel": {
+              "type": "object", "additionalProperties": false,
+              "required": ["present", "passe"],
+              "properties": {
+                "present": {"$ref": "#/$defs/pronouns"},
+                "passe": {"$ref": "#/$defs/pronouns"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "grammar_patterns": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["pattern", "meaning_vi", "example"],
+        "properties": {"pattern": {"type": "string"}, "meaning_vi": {"type": "string"}, "example": {"type": "string"}}
+      }
+    },
+    "related_words": {"$ref": "#/$defs/strings"},
+    "tags": {"$ref": "#/$defs/strings"},
+    "is_active": {"type": "boolean"},
+    "created_at": {"type": "null"},
+    "updated_at": {"type": "null"},
+    "schema_version": {"type": "integer", "enum": [1]}
+  },
+  "$defs": {
+    "cefr": {"type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"]},
+    "strings": {"type": "array", "items": {"type": "string"}},
+    "pronouns": {
+      "type": "object", "additionalProperties": false,
+      "required": ["je", "tu", "il", "nous", "vous", "ils"],
+      "properties": {
+        "je": {"type": "string"}, "tu": {"type": "string"}, "il": {"type": "string"},
+        "nous": {"type": "string"}, "vous": {"type": "string"}, "ils": {"type": "string"}
+      }
+    },
+    "presentTense": {
+      "type": "object", "additionalProperties": false,
+      "required": ["present"], "properties": {"present": {"$ref": "#/$defs/pronouns"}}
+    }
+  }
+}
